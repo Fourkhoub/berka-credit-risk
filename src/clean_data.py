@@ -6,7 +6,13 @@ con.execute("CREATE OR REPLACE TABLE district_clean AS SELECT A1 AS district_id,
 
 con.execute("CREATE OR REPLACE TABLE loan_clean AS SELECT loan_id, account_id, CAST(strptime('19' || CAST(date AS VARCHAR), '%Y%m%d') AS DATE) AS loan_date, amount, duration, payments, status, CASE WHEN status IN ('B' , 'D') THEN 1 ELSE 0 END AS is_default FROM loan")
 
-for table in ["district_clean", "loan_clean"]:
+con.execute("CREATE OR REPLACE TABLE client_clean AS WITH c AS (SELECT *, CAST(birth_number AS VARCHAR) AS b FROM client) SELECT client_id, district_id, CASE WHEN CAST(SUBSTR(b, 3, 2) AS INT) > 12 THEN 'F' ELSE 'M' END AS sexe, make_date(1900 + CAST(SUBSTR(b, 1, 2) AS INT), CAST(SUBSTR(b, 3, 2) AS INT) % 50, CAST(SUBSTR(b, 5, 2) AS INT)) AS date_naissance FROM c")
+
+con.execute("CREATE OR REPLACE TABLE card_clean AS SELECT card_id, disp_id, type AS card_type, CAST(strptime('19' || SUBSTR(issued, 1, 6), '%Y%m%d') AS DATE) AS issued_date FROM card")
+
+con.execute("CREATE OR REPLACE TABLE trans_clean AS SELECT trans_id, account_id, CAST(strptime('19' || CAST(date AS VARCHAR), '%Y%m%d') AS DATE) AS trans_date, type, operation, amount, balance, NULLIF(TRIM(k_symbol), '') AS k_symbol, bank, account AS account_partner FROM trans")
+
+for table in ["district_clean", "loan_clean", "client_clean", "card_clean", "trans_clean"]:
     nb = con.sql(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
     print(f"{table} : {nb} lignes")
 
