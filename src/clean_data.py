@@ -12,7 +12,9 @@ con.execute("CREATE OR REPLACE TABLE card_clean AS SELECT card_id, disp_id, type
 
 con.execute("CREATE OR REPLACE TABLE trans_clean AS SELECT trans_id, account_id, CAST(strptime('19' || CAST(date AS VARCHAR), '%Y%m%d') AS DATE) AS trans_date, type, operation, amount, balance, NULLIF(TRIM(k_symbol), '') AS k_symbol, bank, account AS account_partner FROM trans")
 
-for table in ["district_clean", "loan_clean", "client_clean", "card_clean", "trans_clean"]:
+con.execute("CREATE OR REPLACE VIEW loan_enriched AS SELECT l.loan_id, l.account_id, l.loan_date, l.amount, l.duration, l.payments, l.status, l.is_default, c.client_id, c.sexe, c.date_naissance, date_sub('year', c.date_naissance, l.loan_date) AS age_au_pret, di.district_name, di.region, di.salaire_moyen, di.chomage_1995, di.pct_urbain FROM loan_clean l JOIN disp d ON d.account_id = l.account_id AND d.type = 'OWNER' JOIN client_clean c ON c.client_id = d.client_id JOIN district_clean di ON di.district_id = c.district_id")
+
+for table in ["district_clean", "loan_clean", "client_clean", "card_clean", "trans_clean", "loan_enriched"]:
     nb = con.sql(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
     print(f"{table} : {nb} lignes")
 
