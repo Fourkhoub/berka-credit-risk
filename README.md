@@ -2,7 +2,7 @@
 
 Projet de bout en bout : base DuckDB, SQL, tests statistiques, modèle de scoring et dashboard Power BI, pour répondre à une question de banque : **quels profils de clients présentent le plus de risque de défaut ?**
 
-![Dashboard](docs/dashboard.png)
+![Dashboard](docs/Berka_Dashboard.png)
 
 ## Résultats
 
