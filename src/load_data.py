@@ -1,8 +1,8 @@
 import duckdb
 from pathlib import Path
 
-RAW= Path("data/raw")
-TABLES=["account", "card", "client","disp", "district","loan", "order", "trans"]
+RAW = Path("data/raw")
+TABLES =["account", "card", "client","disp", "district","loan", "order", "trans"]
 
 
 con= duckdb.connect("berka.duckdb")
