@@ -1,0 +1,8 @@
+venv/
+.git/
+data/
+notebooks/
+docs/
+powerbi/
+*.duckdb
+__pycache__/
